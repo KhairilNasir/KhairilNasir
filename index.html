@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Khairil Nasir, IT Business Analyst. Portfolio, experience, projects and CV.">
+<title>Khairil Nasir portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a personal site read by recruiters and new friends
+   IDEA the site is a business requirements document: doc control, traceability matrix, user stories, version history, sign-off
+   PICTURE a large ruled traceability matrix: skills as rows, roles as columns, filled cells trace evidence
+   COLOUR stone ground, black ink, brick red for traced cells and the call to action, white panels
+   TYPE Schibsted Grotesk throughout, 800 for display
+   LAYOUT laptop: title and doc control left, matrix right; phone: title, matrix, doc control */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#141210,#efebe5);--mute:light-dark(#5d5852,#a7a099);--rule:light-dark(#cfcac3,#38332e);--brick:light-dark(#c8371e,#ef5a3c);--brick-soft:light-dark(#f4d9d2,#3e211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#141210;z-index:30}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(20,18,16,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f3efe9;border-bottom:1px solid rgba(243,239,233,.12);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{display:flex;align-items:center;gap:16px;height:60px}
+nav .me{font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+nav .me i{width:9px;height:9px;border-radius:2px;background:#c8371e;animation:blink 1.2s steps(2) infinite}
+nav .links{display:flex;gap:20px;font-size:15px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{text-decoration:none;color:rgba(243,239,233,.7);white-space:nowrap;padding-block:8px}
+nav .links a:hover,nav .links a.on{color:#fff}
+nav .cv{flex:none;font-size:14px;font-weight:700;text-decoration:none;background:#c8371e;color:#fff;padding:8px 14px;border-radius:4px;white-space:nowrap}
+@media(max-width:640px){nav .links{display:none}nav .cv{margin-left:auto}}
+.hero-band{position:relative;overflow:hidden;background:#141210;color:#f3efe9;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-bottom:clamp(40px,6vw,88px)}
+.hero-band::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 70% at 78% 45%,rgba(200,55,30,.42),transparent 70%)}
+.hero-band::after{content:"";position:absolute;inset:-40px 0 0;background-image:linear-gradient(rgba(243,239,233,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(243,239,233,.06) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse 80% 80% at 30% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 80% 80% at 30% 40%,#000 20%,transparent 75%);animation:drift 14s linear infinite}
+.hero-band>*{position:relative;z-index:1}
+@keyframes drift{to{transform:translateY(40px)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes scan{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+.hero>div>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero>div>*:nth-child(2){animation-delay:.08s}.hero>div>*:nth-child(3){animation-delay:.16s}.hero>div>*:nth-child(4){animation-delay:.24s}.hero>div>*:nth-child(5){animation-delay:.32s}.hero>div>*:nth-child(6){animation-delay:.4s}.hero>div>*:nth-child(7){animation-delay:.48s}
+.portrait{animation:rise .9s .2s cubic-bezier(.2,.7,.2,1) both}
+.frame .scanline{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);animation:scan 1.4s .5s ease-out both;z-index:2;pointer-events:none}
+.role .cur{display:inline-block;width:.5em;margin-left:2px;animation:blink 1s steps(2) infinite}
+.hero{display:grid;gap:clamp(32px,5vw,72px);grid-template-columns:minmax(0,1fr);padding-top:clamp(32px,5vw,72px);align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.hello{margin:0 0 6px;font-size:18px;color:rgba(243,239,233,.7)}
+.hero h1{font-size:clamp(56px,8.6vw,112px);line-height:.95;letter-spacing:-.035em;margin:0 0 18px;font-weight:800}
+.role{display:inline-block;font-weight:600;font-size:18px;color:#fff;background:#c8371e;padding:6px 14px;border-radius:3px;margin:0 0 26px}
+.hero .lead{font-size:clamp(22px,2.4vw,30px);line-height:1.25;font-weight:600;max-width:22ch;letter-spacing:-.01em}
+.hero .sub{color:rgba(243,239,233,.72)}
+.hero .btn{border-color:#f3efe9;color:#f3efe9}
+.hero .btn.main{color:#fff;border-color:#c8371e}
+.facts{display:flex;gap:clamp(20px,4vw,48px);flex-wrap:wrap;border-top:1px solid rgba(243,239,233,.16);padding-top:22px}
+.facts div{font-size:14px;color:rgba(243,239,233,.65)}
+.facts b{display:block;font-size:36px;line-height:1;color:#fff;letter-spacing:-.02em;margin-bottom:4px}
+.portrait{margin:0;position:relative;max-width:440px;width:100%;justify-self:center}
+.portrait::before{content:"";position:absolute;inset:22px -18px -18px 22px;border:2px solid rgba(243,239,233,.35);border-radius:6px}
+.frame{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#e2502f 0,#c8371e 38%,#7a2214 100%);display:grid;place-items:center}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 70%,rgba(20,18,16,.35));pointer-events:none}
+.frame img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:112%;height:auto;max-width:none;filter:contrast(1.06) saturate(1.04)}
+.mono{font-size:clamp(90px,14vw,150px);font-weight:800;letter-spacing:-.05em;color:rgba(243,239,233,.14)}
+.tag{position:absolute;left:-14px;bottom:28px;background:#fff;color:#141210;border-radius:6px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:grid;gap:2px}
+.tag small{color:#5d5852;font-size:13px}
+@media(max-width:600px){.tag{left:8px;bottom:16px;padding:9px 12px}.portrait{max-width:300px;order:-1;justify-self:start}.portrait .frame{aspect-ratio:1/1}.portrait::before{inset:14px -12px -12px 14px}.hero{gap:28px}.facts{display:grid;grid-template-columns:1fr 1fr;row-gap:18px}}
+.trace{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.trace{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+h1{font-size:clamp(40px,5.4vw,60px);line-height:1.04;letter-spacing:-.025em;margin:0 0 16px;font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:34ch;margin:0 0 24px}
+.sub{color:var(--mute);max-width:62ch;margin:0 0 28px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:4px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.main{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.doc{background:var(--panel);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.doc table{width:100%;border-collapse:collapse;font-size:15px}
+.doc th,.doc td{padding:9px 14px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.doc tr:last-child th,.doc tr:last-child td{border-bottom:0}
+.doc th{width:38%;color:var(--mute);font-weight:500}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#1f9d55}
+.mx{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:20px clamp(14px,2vw,24px)}
+.mx-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.mx-head h3{font-size:20px}
+.mx-head p{margin:0;color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+.grid{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+.grid th,.grid td{border-bottom:1px solid var(--rule);padding:0}
+.grid thead th{font-weight:600;font-size:13px;line-height:1.25;padding:0 4px 10px;text-align:center;vertical-align:bottom}
+.grid thead th small{display:block;color:var(--mute);font-weight:400}
+.grid tbody th{text-align:left;font-weight:500;padding:9px 10px 9px 0;white-space:nowrap}
+.grid td{text-align:center}
+.cell{display:block;margin:5px auto;width:min(46px,80%);height:26px;border-radius:3px;background:transparent;border:1px dashed var(--rule)}
+.cell.on{background:var(--brick);border:0}
+.cell.part{background:var(--brick-soft);border:0}
+.grid td.count{font-weight:700;font-variant-numeric:tabular-nums;width:44px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:10px;border-radius:2px;display:inline-block}
+.sec-head{display:grid;gap:8px 48px;margin-bottom:28px}
+@media(min-width:900px){.sec-head{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end}.sec-head p{margin:0}}
+.sec-head p{color:var(--mute);max-width:60ch;margin:0}
+.white{background:var(--panel);border-block:1px solid var(--rule)}
+.stories{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.story{border:1px solid var(--rule);border-radius:6px;padding:22px;background:var(--bg)}
+.story .as{font-size:18px;font-weight:600;line-height:1.35;margin:0 0 14px}
+.story .as b{color:var(--brick)}
+.story ul{margin:0;padding:0;list-style:none;font-size:15px}
+.story li{padding:7px 0 7px 26px;border-top:1px solid var(--rule);position:relative}
+.story li::before{content:"✓";position:absolute;left:2px;color:var(--brick);font-weight:800}
+.versions{border-top:2px solid var(--ink)}
+.ver{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+@media(min-width:800px){.ver{grid-template-columns:140px minmax(0,4fr) minmax(0,6fr)}}
+.ver .v{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--brick)}
+.ver .when{color:var(--mute);font-size:14px;white-space:nowrap}
+.ver .role{font-weight:700;font-size:19px;line-height:1.3}
+.ver .org{color:var(--mute)}
+.ver ul{margin:0;padding-left:18px}
+.ver li{margin-bottom:6px}
+.ver.now .v::after{content:"current";font-size:12px;font-weight:600;color:#fff;background:var(--brick);padding:3px 8px;border-radius:20px;margin-left:8px;vertical-align:middle;letter-spacing:0}
+.builds{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.build{background:var(--panel);border:1px solid var(--rule);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.build .art{height:150px;position:relative;background:var(--brick-soft)}
+.build .art svg{position:absolute;inset:0;width:100%;height:100%}
+.build .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.build .body p{margin:0;color:var(--mute);font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;border:1px solid var(--rule);border-radius:20px;padding:2px 10px}
+.two{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.list{border-top:2px solid var(--ink);margin:0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.list li span{color:var(--mute);font-size:14px;white-space:nowrap}
+.list li small{grid-column:1/-1;color:var(--mute);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tools span{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:5px 11px;font-size:14px}
+.sign{background:var(--ink);color:var(--bg)}
+.sign .grid2{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.sign .grid2{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center}}
+.sign p{color:color-mix(in srgb,var(--bg) 70%,var(--ink));max-width:48ch}
+.sign .box{border:1.5px solid color-mix(in srgb,var(--bg) 35%,var(--ink));border-radius:6px;padding:22px}
+.sign .line{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink))}
+.sign .line:last-of-type{border-bottom:0}
+.sign .line span{color:color-mix(in srgb,var(--bg) 65%,var(--ink));font-size:14px}
+.sign .line a{font-weight:600;overflow-wrap:anywhere}
+.sign .btn{border-color:var(--bg);margin-top:16px}
+footer{font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){.doc th{width:42%}.grid{font-size:13px}}
+.cell{transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.mx.pre .cell.on,.mx.pre .cell.part{transform:scale(.2);opacity:0}
+.story,.build{transition:transform .25s,box-shadow .25s,border-color .25s}
+.story:hover,.build:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,18,16,.12);border-color:var(--brick)}
+.ver{transition:background .25s}
+.ver:hover{background:color-mix(in srgb,var(--brick) 6%,transparent)}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:#fff;color:#141210;border-radius:8px;padding:18px;margin-top:20px}
+.card img{width:132px;height:132px;display:block}
+.card b{font-size:18px;display:block}
+.card p{color:#5d5852;margin:4px 0 12px;font-size:14px}
+.card a{color:#c8371e;font-weight:700;font-size:15px}
+@media(max-width:420px){.card{grid-template-columns:minmax(0,1fr)}.card img{width:160px;height:160px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <nav>
+      <a class="me" href="#top"><i></i>Khairil Nasir</a>
+      <div class="links"><a href="#trace">Overview</a><a href="#stories">What I do</a><a href="#versions">Experience</a><a href="#builds">Projects</a><a href="#contact">Contact</a></div>
+      <a class="cv" href="Khairil-Nasir-CV.pdf" download>Download CV</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero-band" id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="hello">Hi, I'm</p>
+      <h1 data-scramble>Khairil Nasir</h1>
+      <p class="role"><span id="type">IT Business Analyst</span><span class="cur">_</span></p>
+      <p class="lead">I turn messy business processes into systems people actually use.</p>
+      <p class="sub">Six years across insurance, manufacturing and shared services. I sit between the business and the developers, write the requirements, test what gets built, and stay until it goes live.</p>
+      <div class="btns">
+        <a class="btn main" href="Khairil-Nasir-CV.pdf" download>Download CV</a>
+        <a class="btn" href="#contact">Let's talk</a>
+      </div>
+      <div class="facts">
+        <div><b data-count="6">6+</b>years in the field</div>
+        <div><b data-count="4">4</b>companies</div>
+        <div><b data-count="1">1</b>side business</div>
+        <div><b data-count="4">4</b>apps for home</div>
+      </div>
+    </div>
+    <figure class="portrait">
+      <div class="frame"><img src="khairil.webp" alt="Portrait of Khairil Nasir"><span class="scanline"></span></div>
+      <figcaption class="tag"><span class="status">Open to opportunities</span><small>Kuala Lumpur · Singapore · Remote</small></figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band" id="trace">
+  <div class="wrap trace">
+    <div>
+      <h2>Requirements for hiring Khairil</h2>
+      <p class="sub">Every good system starts with a requirements document. So does this page.</p>
+      <div class="doc">
+        <table>
+          <tr><th>Document</th><td>Requirements for hiring Khairil</td></tr>
+          <tr><th>Version</th><td>6.0, one for each year in the field</td></tr>
+          <tr><th>Current role</th><td>IT Business Analyst, TG Shared Services</td></tr>
+          <tr><th>Based in</th><td>Selangor, Malaysia</td></tr>
+          <tr><th>Open to</th><td>Kuala Lumpur, Singapore, remote</td></tr>
+          <tr><th>Status</th><td><span class="status">Open to opportunities</span></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="mx">
+      <div class="mx-head">
+        <h3>Traceability matrix</h3>
+        <p>Each skill traced to where I used it</p>
+      </div>
+      <div class="scroll"><table class="grid" id="mx"></table></div>
+      <div class="legend">
+        <span><i style="background:var(--brick)"></i>Core part of the role</span>
+        <span><i style="background:var(--brick-soft)"></i>Used often</span>
+        <span><i style="border:1px dashed var(--rule)"></i>Not in scope</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band white" id="stories">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>User stories, with acceptance criteria</h2>
+      <p>What a team usually needs from a BA, and the evidence that I deliver it.</p>
+    </div>
+    <div class="stories" id="stories-list"></div>
+  </div>
+</section>
+
+<section class="band" id="versions">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Version history</h2>
+      <p>From the production floor to IT. Starting in operations is why I ask how the work is really done before writing a single requirement.</p>
+    </div>
+    <div class="versions" id="ver-list"></div>
+  </div>
+</section>
+
+<section class="band white" id="builds">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Built outside work</h2>
+      <p>A small side business, plus web apps I build for the people at home. Each one runs on GitHub Pages with a Google Sheet as the database, so it costs nothing to run and anyone can use their own copy.</p>
+    </div>
+    <div class="builds" id="build-list"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>Education</h2>
+      <ul class="list">
+        <li><b>Master of Science, Business Management</b><span>2025 to now</span><small>Universiti Teknologi MARA (UiTM), in progress</small></li>
+        <li><b>Bachelor of Administration (Hons), Operation Management</b><span>2021 to 2025</span><small>UiTM · CGPA 3.20</small></li>
+        <li><b>Diploma in Technology Management</b><span>2017 to 2020</span><small>Universiti Teknologi Malaysia (UTM) · CGPA 3.44</small></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Certificates and tools</h2>
+      <ul class="list">
+        <li><b>Google Project Management</b><span>Google</span></li>
+        <li><b>Google Data Analytics</b><span>Google</span></li>
+        <li><b>Google UX Design</b><span>Google</span></li>
+        <li><b>Google IT Support</b><span>Google</span></li>
+      </ul>
+      <div class="tools" id="tools"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sign" id="contact">
+  <div class="wrap grid2">
+    <div>
+      <h2>Sign-off</h2>
+      <p>Every requirements document ends with an approval. If you have a role, a project, or just want to talk about process and systems, this is where you sign.</p>
+    </div>
+    <div class="box">
+      <div class="line"><span>Email</span><a href="mailto:maliffnasir@gmail.com">maliffnasir@gmail.com</a></div>
+      <div class="line"><span>LinkedIn</span><a href="https://www.linkedin.com/in/Khairil-Nasir">in/Khairil-Nasir</a></div>
+      <div class="line"><span>Notice period</span><b>2 months</b></div>
+      <div class="btns" style="margin:16px 0 0"><a class="btn main" href="Khairil-Nasir-CV.pdf" download>Download CV (PDF)</a><a class="btn" href="mailto:maliffnasir@gmail.com?subject=Hello%20Khairil">Approve and send</a></div>
+      <div class="card">
+        <img src="qr-contact.svg" alt="QR code that saves Khairil Nasir's contact">
+        <div><b>Save my contact</b><p>Scan with your phone camera to add me to your contacts, with a link back to this portfolio.</p><a href="khairil-nasir.vcf" download>Or download the contact card</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap"><span>© 2026 Khairil Nasir</span><span>Built by hand, hosted on GitHub Pages</span></div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cols=[['Top Glove','2020'],['Ethereal','2022'],['Takaful Ikhlas','2023'],['TG Shared','2025'],['Side builds','now']];
+const rows=[
+  ['Requirements & BRD',[0,2,2,2,1]],
+  ['Process mapping',[1,1,2,2,1]],
+  ['UAT & test cases',[0,2,2,1,1]],
+  ['Rules engine (IBM ODM)',[0,0,2,0,0]],
+  ['ERP & SAP',[2,1,0,0,0]],
+  ['Low-code (Airtable, Fillout)',[0,0,0,2,0]],
+  ['Stakeholder management',[1,2,2,2,0]],
+  ['Building web apps',[0,0,0,1,2]]
+];
+const cls=['','part','on'];
+document.getElementById('mx').innerHTML=
+  '<thead><tr><th></th>'+cols.map(c=>'<th>'+esc(c[0])+'<small>'+esc(c[1])+'</small></th>').join('')+'<th>Total</th></tr></thead><tbody>'+
+  rows.map(r=>'<tr><th>'+esc(r[0])+'</th>'+r[1].map(v=>'<td><span class="cell '+cls[v]+'"></span></td>').join('')+'<td class="count">'+r[1].filter(v=>v).length+'</td></tr>').join('')+'</tbody>';
+
+const stories=[
+  ['a <b>project manager</b>','I want requirements developers can build from without guessing',['Wrote BRDs and functional specs for insurance and HR systems','Kept the work traceable in JIRA, Confluence and Redmine','Mapped processes in Bizagi before any build started']],
+  ['a <b>business owner</b>','I want my manual forms moved to a digital system',['Took live a manual-to-digital form enhancement at TG Group','Rolled out across sub-entities in agriculture, warehouse and cleaning services','Built in Airtable and Fillout, with a team documentation standard']],
+  ['an <b>insurance team</b>','I want a core system migration to go live safely',['Migrated Nsure rules and rating engine from Oracle to IBM ODM','Took Phase 2 to go-live at Takaful Ikhlas','Worked on claims and health insurance processes, plus AXA and Tune Protect projects']]
+];
+document.getElementById('stories-list').innerHTML=stories.map(s=>'<div class="story"><p class="as">As '+s[0]+', '+esc(s[1])+'.</p><ul>'+s[2].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
+
+const vers=[
+  ['v4','Feb 2025 to now','IT Business Analyst, Applied ICT Systems','TG Shared Services, Kuala Lumpur',['Digitised manual forms across several TG Group sub-entities','Design Airtable bases, automations and Fillout forms','Set the naming and documentation standard the team follows'],true],
+  ['v3','May 2023 to Jan 2025','IT Business Analyst','Takaful Ikhlas General Berhad',['Nsure rules and rating engine migration, Oracle to IBM ODM','Phase 2 go-live','Requirements, UAT and business sign-off']],
+  ['v2','Jan 2022 to Apr 2023','IT Business Analyst','Ethereal Digital',['AXA and Tune Protect projects','HRMS module requirements and testing']],
+  ['v1','Oct 2020 to Dec 2021','Production Officer (SAP)','Top Glove',['Ran production on SAP PP and MM','Learned how operations really work, which shapes how I write requirements']]
+];
+document.getElementById('ver-list').innerHTML=vers.map(v=>'<div class="ver'+(v[5]?' now':'')+'"><div><div class="v">'+v[0]+'</div><div class="when">'+esc(v[1])+'</div></div><div><div class="role">'+esc(v[2])+'</div><div class="org">'+esc(v[3])+'</div></div><ul>'+v[4].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join('');
+
+const art={
+  invite:'<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice"><rect x="88" y="34" width="124" height="92" rx="3" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><path d="M88 37 L150 86 L212 37" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="106" y="14" width="88" height="62" rx="3" fill="var(--panel)" stroke="var(--brick)" stroke-width="2"/><path d="M150 58 C138 48 128 38 138 31 C144 27 150 32 150 36 C150 32 156 27 162 31 C172 38 162 48 150 58Z" fill="var(--brick)"/><circle cx="150" cy="88" r="10" fill="var(--brick)"/></svg>',
+  tax:'<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice"><path d="M100 18 H200 V132 L190 124 L180 132 L170 124 L160 132 L150 124 L140 132 L130 124 L120 132 L110 124 L100 132Z" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>'+[34,48,62,76].map((y,i)=>'<line x1="114" y1="'+y+'" x2="'+(i%2?170:186)+'" y2="'+y+'" stroke="var(--rule)" stroke-width="5" stroke-linecap="round"/>').join('')+'<rect x="114" y="92" width="72" height="10" rx="5" fill="var(--rule)"/><rect x="114" y="92" width="50" height="10" rx="5" fill="var(--brick)"/><circle cx="204" cy="40" r="18" fill="var(--brick)"/><path d="M195 40 L201 46 L213 34" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  kick:'<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice"><circle cx="150" cy="78" r="52" fill="var(--panel)"/>'+Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5;return '<circle cx="'+(150+52*Math.cos(a)).toFixed(1)+'" cy="'+(78+52*Math.sin(a)).toFixed(1)+'" r="9" fill="'+(i<7?'var(--brick)':'var(--panel)')+'" stroke="var(--brick)" stroke-width="2"/>'}).join('')+'<text x="150" y="90" text-anchor="middle" font-size="34" font-weight="800" fill="var(--ink)">7/10</text></svg>',
+  wallet:'<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice">'+[54,80,40,96,66,72].map((h,i)=>'<rect x="'+(60+i*32)+'" y="'+(124-h)+'" width="22" height="'+h+'" rx="2" fill="'+(i==3?'var(--brick)':'var(--panel)')+'"/>').join('')+'<line x1="48" y1="124" x2="252" y2="124" stroke="var(--ink)" stroke-width="2"/></svg>',
+  solat:'<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice"><circle cx="150" cy="75" r="54" fill="var(--panel)"/><circle cx="150" cy="75" r="54" fill="none" stroke="var(--ink)" stroke-width="2"/>'+Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return '<line x1="'+(150+46*Math.sin(a)).toFixed(1)+'" y1="'+(75-46*Math.cos(a)).toFixed(1)+'" x2="'+(150+52*Math.sin(a)).toFixed(1)+'" y2="'+(75-52*Math.cos(a)).toFixed(1)+'" stroke="var(--ink)" stroke-width="2"/>'}).join('')+'<polygon points="150,30 158,75 150,82 142,75" fill="var(--brick)" transform="rotate(-68 150 75)"/><polygon points="150,120 158,75 150,68 142,75" fill="var(--ink)" opacity=".35" transform="rotate(-68 150 75)"/><circle cx="150" cy="75" r="5" fill="var(--ink)"/></svg>'
+};
+const builds=[
+  ['invite','Digital wedding invitations','My side business. Couples get a web invitation card with their details, map and RSVP, and every reply lands in a Google Sheet they can check anytime. It started with my own wedding.',['Side business','RSVP to Google Sheets','Mobile first']],
+  ['tax','Cukai Keluarga','A Malaysian income tax relief tracker. Snap a photo of the receipt, tag the relief category, and see how much of each limit is used. Records are kept per assessment year.',['Receipt photos','Apps Script','Per YA records']],
+  ['kick','Khayla Kicks','A kick counter for my wife during pregnancy. Ten kicks within twelve hours, saved so we can show the doctor, with a Daddy mode so I can follow along from work.',['GitHub Pages','Google Sheets','PWA']],
+  ['wallet','Dompet Keluarga','A household budget app my wife and I both use for salary, commitments and savings. Family members paste in their own Google Sheet link and get their own budget.',['GitHub Pages','Google Sheets','Shared']],
+  ['solat','Waktu Solat dashboard','Prayer times that follow JAKIM and switch automatically when I travel to another state or overseas, with a qibla compass. Accuracy comes first.',['JAKIM times','Geolocation','Compass']]
+];
+document.getElementById('build-list').innerHTML=builds.map(b=>'<div class="build"><div class="art">'+art[b[0]]+'</div><div class="body"><h3>'+esc(b[1])+'</h3><p>'+esc(b[2])+'</p><div class="tags">'+b[3].map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div></div>').join('');
+
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const glyphs='01<>/{}[]#$%&*+=?ABCDEFKNXZ';
+const scramble=el=>{if(el.dataset.done)return;el.dataset.done=1;const t=el.textContent;let f=0;const n=22;const tick=()=>{f++;el.textContent=t.split('').map((c,i)=>c==' '?' ':(i<f*t.length/n?c:glyphs[Math.random()*glyphs.length|0])).join('');if(f<n)requestAnimationFrame(tick);else el.textContent=t};tick()};
+if(!calm){
+  document.querySelectorAll('h1[data-scramble]').forEach(scramble);
+  const ty=document.getElementById('type');const full=ty.textContent;ty.textContent='';let k=0;const typer=setInterval(()=>{ty.textContent=full.slice(0,++k);if(k>=full.length)clearInterval(typer)},55);
+  document.querySelectorAll('[data-count]').forEach(b=>{const end=+b.dataset.count,suf=b.textContent.replace(/[0-9]/g,'');let v=0;const step=setInterval(()=>{v++;b.textContent=v+suf;if(v>=end)clearInterval(step)},Math.max(60,600/end))});
+  const mx=document.querySelector('.mx');mx.classList.add('pre');
+  mx.querySelectorAll('.cell').forEach((c,i)=>{c.style.transitionDelay=(i%5*60+Math.floor(i/5)*40)+'ms'});
+  setTimeout(()=>mx.classList.remove('pre'),500);
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scramble(e.target);io.unobserve(e.target)}}),{threshold:.6});
+    document.querySelectorAll('h2').forEach(h=>io.observe(h));
+  }
+}
+if('IntersectionObserver' in window){
+  const links=[...document.querySelectorAll('nav .links a')];
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
+}
+document.getElementById('tools').innerHTML=['SAP (PP, MM, Ariba, HRMS)','IBM ODM','Oracle Insurance','LifeAsia','JIRA','Confluence','Redmine','TestLink','Postman','Bizagi','Airtable','Fillout','Adobe XD','HTML','MySQL'].map(t=>'<span>'+esc(t)+'</span>').join('');
+}
+</script>
+
+</body>
+</html>
